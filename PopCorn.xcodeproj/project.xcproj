@@ -11,6 +11,7 @@
     ],
   },
   "files": [
+    { "path": "CLAUDE.md", "target-membership": [ "PopCorn/resources" ] },
     { "kind": "folder", "path": "PopCorn", "target-membership": [ "PopCorn" ] },
     {
       "kind": "group",

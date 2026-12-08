@@ -1,17 +1,12 @@
-//
-//  PopCornApp.swift
-//  PopCorn
-//
-//  Created by vhenriquebm on 08/12/2026.
-//
-
 import SwiftUI
 
 @main
 struct PopCornApp: App {
+    @State private var coordinator = AppCoordinator()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            coordinator.rootView
         }
     }
 }

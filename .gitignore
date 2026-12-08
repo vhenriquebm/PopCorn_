@@ -1,0 +1,8 @@
+# Secrets
+PopCorn/Core/Config/Secrets.swift
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
