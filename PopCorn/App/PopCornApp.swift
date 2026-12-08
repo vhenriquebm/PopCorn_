@@ -6,7 +6,7 @@ struct PopCornApp: App {
 
     var body: some Scene {
         WindowGroup {
-            coordinator.rootView
+            MainView(homeContent: coordinator.rootView)
         }
     }
 }
