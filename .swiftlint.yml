@@ -1,0 +1,15 @@
+included:
+  - PopCorn
+
+excluded:
+  - PopCorn/Core/Config/Secrets.swift
+
+opt_in_rules:
+  - empty_count
+  - explicit_init
+  - first_where
+  - sorted_imports
+
+line_length:
+  warning: 120
+  error: 160
