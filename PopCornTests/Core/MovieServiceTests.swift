@@ -46,7 +46,9 @@ struct MovieServiceTests {
     func throwsBadServerResponseForNon2xxStatus(status: Int) async throws {
         URLProtocolStub.handler = { request in
             let url = try #require(request.url)
-            let response = try #require(HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil))
+            let response = try #require(
+                HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)
+            )
             return (response, Data())
         }
 
