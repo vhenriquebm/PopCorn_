@@ -18,9 +18,18 @@ enum MovieCategory: String, CaseIterable, Identifiable {
     }
 }
 
-struct MovieService {
+protocol MovieServicing: Sendable {
+    func movies(for category: MovieCategory) async throws -> [Movie]
+}
+
+struct MovieService: MovieServicing {
     private let apiKey = Secrets.tmdbAPIKey
     private let baseURL = "https://api.themoviedb.org/3/movie"
+    private let session: URLSession
+
+    init(session: URLSession = .shared) {
+        self.session = session
+    }
 
     func movies(for category: MovieCategory) async throws -> [Movie] {
         guard var components = URLComponents(string: "\(baseURL)/\(category.rawValue)") else {
@@ -33,7 +42,7 @@ struct MovieService {
         ]
         guard let url = components.url else { throw URLError(.badURL) }
 
-        let (data, response) = try await URLSession.shared.data(from: url)
+        let (data, response) = try await session.data(from: url)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw URLError(.badServerResponse)
         }

@@ -8,7 +8,11 @@ final class HomeViewModel {
     private(set) var isLoading = false
     private(set) var errorMessage: String?
 
-    private let service = MovieService()
+    private let service: MovieServicing
+
+    init(service: MovieServicing = MovieService()) {
+        self.service = service
+    }
 
     var featured: Movie? {
         sections[.popular]?.first { $0.largePosterURL != nil }
