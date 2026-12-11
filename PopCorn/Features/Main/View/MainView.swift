@@ -1,7 +1,8 @@
 import SwiftUI
 
-struct MainView<HomeContent: View>: View {
+struct MainView<HomeContent: View, ProfileContent: View>: View {
     let homeContent: HomeContent
+    let profileContent: ProfileContent
 
     var body: some View {
         TabView {
@@ -18,12 +19,15 @@ struct MainView<HomeContent: View>: View {
             }
 
             Tab("Profile", systemImage: "person") {
-                Text("Profile")
+                profileContent
             }
         }
     }
 }
 
 #Preview {
-    MainView(homeContent: HomeCoordinator().rootView)
+    MainView(
+        homeContent: HomeCoordinator().rootView,
+        profileContent: ProfileCoordinator().rootView
+    )
 }

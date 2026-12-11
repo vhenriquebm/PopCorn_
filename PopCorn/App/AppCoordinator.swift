@@ -4,8 +4,12 @@ import SwiftUI
 @MainActor
 final class AppCoordinator: Coordinator {
     private let homeCoordinator = HomeCoordinator()
+    private let profileCoordinator = ProfileCoordinator()
 
     var rootView: some View {
-        homeCoordinator.rootView
+        MainView(
+            homeContent: homeCoordinator.rootView,
+            profileContent: profileCoordinator.rootView
+        )
     }
 }
